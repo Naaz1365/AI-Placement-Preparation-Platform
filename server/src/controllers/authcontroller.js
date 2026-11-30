@@ -155,12 +155,12 @@ const login = async (req, res) => {
   }
 };
 
-
-const options = {
-  secure: process.env.NODE_ENV === "production",
-  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-  path: "/",
-};
+const logout = async (req, res) => {
+  const options = {
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
+    path: "/",
+  };
 
   res.clearCookie("token", {
     ...options,
@@ -172,9 +172,10 @@ const options = {
     httpOnly: false,
   });
 
-  res.json({ message: "Logged out successfully" });
-;
-
+  res.json({
+    message: "Logged out successfully",
+  });
+};
 
 const getMe = async (req, res) => {
   try {

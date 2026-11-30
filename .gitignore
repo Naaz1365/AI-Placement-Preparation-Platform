@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Next.js
+.next/
+out/
+
+# Build files
+dist/
+build/
+coverage/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Deployment
+.vercel/
+
+# Uploads and user files
+server/uploads/
+
+# Security files
+*.pem
+*.key
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Backup and temporary files
+*.backup
+*.backup.*
+*.encoding-backup
+*before-adaptive-update*
+page-copy.txt
+
+*-backup*

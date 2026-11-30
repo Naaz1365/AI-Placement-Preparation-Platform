@@ -26,7 +26,7 @@ router.get("/csrf-token", (req, res) => {
   res.cookie("csrfToken", csrfToken, {
     httpOnly: false,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
     path: "/",
     maxAge: 60 * 60 * 1000,
   });

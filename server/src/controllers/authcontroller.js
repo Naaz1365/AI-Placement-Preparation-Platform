@@ -2,10 +2,12 @@
 const jwt = require("jsonwebtoken");
 const User = require("../models/User.js");
 
+const isProduction = process.env.NODE_ENV === "production";
+
 const cookieOptions = {
   httpOnly: true,
-  secure: process.env.NODE_ENV === "production",
-  sameSite: "lax",
+  secure: isProduction,
+  sameSite: isProduction ? "none" : "lax",
   path: "/",
   maxAge: 7 * 24 * 60 * 60 * 1000,
 };
@@ -154,12 +156,11 @@ const login = async (req, res) => {
 };
 
 
-const logout = (req, res) => {
-  const options = {
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-  };
+const options = {
+  secure: process.env.NODE_ENV === "production",
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+  path: "/",
+};
 
   res.clearCookie("token", {
     ...options,
@@ -172,7 +173,7 @@ const logout = (req, res) => {
   });
 
   res.json({ message: "Logged out successfully" });
-};
+;
 
 
 const getMe = async (req, res) => {
